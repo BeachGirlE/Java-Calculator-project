@@ -69,7 +69,7 @@ public class CalculatorView extends JFrame {
         displayPane.setEditable(true);
         displayPane.setOpaque(false);
         displayPane.setBackground(Color.BLACK);
-
+        displayPane.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
 
 
         scrollPane = new JScrollPane(displayPane);
@@ -105,7 +105,7 @@ public class CalculatorView extends JFrame {
         addComponentsToPane();
     }
 
-    /* Main method to run and view boiler plate code */
+    /* Main method to run and view boilerplate code */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
            CalculatorView myCalculatorView = new CalculatorView();
