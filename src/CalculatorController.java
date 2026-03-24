@@ -1,6 +1,8 @@
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CalculatorController {
     private CalculatorView myView;
@@ -14,6 +16,8 @@ public class CalculatorController {
 
         myView.setButtonListener(myListener);
     }
+    List<String> userInput = new ArrayList<>();
+
 
     private class CustomListener implements ActionListener {
         /**
@@ -23,6 +27,8 @@ public class CalculatorController {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+            userInput.add(e.getActionCommand());
+            System.out.println(userInput);
             myView.displayPane.setText(e.getActionCommand());
         }
     }
