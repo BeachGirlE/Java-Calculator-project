@@ -23,14 +23,37 @@ public class CalculatorController {
         if (userInput == null) {
             return false;
         }
-        if (userInput.size() == 0) {
+        if (userInput.isEmpty()) {
             userInput.add("0");
             return true;
         }
-        String lastString = userInput.get(userInput.size() - 1);
+        String lastString = userInput.getLast();
         char lastChar = lastString.charAt(lastString.length() - 1);
         return Character.isDigit(lastChar);
     }
+    public static List<String> delLastOfList(List<String> userInput) {
+        if (userInput == null) {
+            return null;
+        }
+        if (userInput.isEmpty()) {
+            System.out.println("Input is empty");
+
+            return  userInput;
+        }
+        String lastString = userInput.getLast();
+        //System.out.println("lastString 1: " + lastString);
+        lastString = lastString.substring(0, lastString.length() - 1);
+        //System.out.println("lastString 2: " + lastString);
+        userInput.set(userInput.size() - 1, lastString);
+        //System.out.println("DelLastOfList: " + lastString);
+        //System.out.println(userInput);
+        return userInput;
+    }
+    public static boolean isLastStringEmpty(List<String> list) {
+        String lastString = list.getLast();
+        return lastString.isBlank() || lastString.equals("0");
+    }
+
     public static List<String> removeFirst0s(List<String> userInput) {
         if (userInput == null) {
             return null;
@@ -51,23 +74,34 @@ public class CalculatorController {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-
-            if (digit.contains(e.getActionCommand())) {
-                if (checkLastOfList(userInput)) {
-                    String last = userInput.getLast();
-                    userInput.removeLast();
-                    userInput.add(last + e.getActionCommand());
-                }
+            if (e.getActionCommand().equals("AC")) {
+                userInput = new ArrayList<>();
+                myView.displayPane.setText("0");
             } else {
-                userInput.add(e.getActionCommand());
-                userInput.add("0");
+                    if (digit.contains(e.getActionCommand())) {
+                        if (checkLastOfList(userInput)) {
+                            String last = userInput.getLast();
+                            userInput.removeLast();
+                            userInput.add(last + e.getActionCommand());
+                        }
+                    } else if (e.getActionCommand().equals("DEL")){
+                        System.out.println(e.getActionCommand());
+                        userInput =  delLastOfList((userInput));
+                        boolean isLastEmpty = isLastStringEmpty(userInput);
+                        if (isLastEmpty) {
+                            userInput.removeLast();
+                        }
+                    } else {
+                        userInput.add("0" + e.getActionCommand());
+                        userInput.add("0");
+                    }
+                    System.out.println("userInput: " + userInput);
+                    List<String> result = removeFirst0s(userInput); //remove the temp 0s
+                    System.out.println("result: " + result); //log result
+                    String textResult = String.join(",", result); //make the list into a string
+                    textResult = textResult.replace(",", " "); //make the "," into " " for looks
+                    myView.displayPane.setText(textResult); //update display
             }
-            System.out.println(userInput);
-            List<String> result = removeFirst0s(userInput); //remove the temp 0s
-            System.out.println(result); //log result
-            String textResult = String.join(",", result); //make the list into a string
-            textResult = textResult.replace(",", " "); //make the "," into " " for looks
-            myView.displayPane.setText(textResult); //update display
         }
     }
 }

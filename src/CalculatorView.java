@@ -5,11 +5,9 @@ import java.awt.event.ActionListener;
 
 /**
  * TODO
- *
  * - Extend the view to include the converter
  * - Extend to incorporate different views for scientific, converter, & other
  * calculator features
- *
  * */
 public class CalculatorView extends JFrame {
 
@@ -65,8 +63,9 @@ public class CalculatorView extends JFrame {
 
         //Create a text pane to act as a display for the calculator
         displayPane = new JTextPane();
+        displayPane.setText("0"); //temp 0 like a normal calculator
         displayPane.setFont(new Font("Arial", Font.TRUETYPE_FONT, 40));
-        displayPane.setEditable(true);
+        displayPane.setEditable(false); //changed from true too false to prevent free typing
         displayPane.setOpaque(false);
         displayPane.setBackground(Color.BLACK);
         displayPane.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
