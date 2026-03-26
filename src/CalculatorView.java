@@ -15,7 +15,7 @@ public class CalculatorView extends JFrame {
     private JPanel panel, btnPanel;
      JTextPane displayPane;
     private JScrollPane scrollPane;
-    private String[] btnTextArray = {"DEL","AC","+/-","%","7","8","9","X",
+    private String[] btnTextArray = {"DEL","AC","±","%","7","8","9","X",
             "4","5","6","-","1","2","3","+",".","0","=", "/"};
 
     /**

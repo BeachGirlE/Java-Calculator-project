@@ -1,6 +1,8 @@
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Arrays;
@@ -16,6 +18,7 @@ public class CalculatorController {
         myListener = new CustomListener();
 
         myView.setButtonListener(myListener);
+
     }
     List<String> userInput = new ArrayList<>();
     List<String> digit = new ArrayList<>(Arrays.asList("0", "1", "2", "3", "4", "5", "6", "7", "8", "9"));
@@ -38,7 +41,7 @@ public class CalculatorController {
         if (userInput.isEmpty()) {
             System.out.println("Input is empty");
 
-            return  userInput;
+            return userInput;
         }
         String lastString = userInput.getLast();
         //System.out.println("lastString 1: " + lastString);
@@ -50,6 +53,9 @@ public class CalculatorController {
         return userInput;
     }
     public static boolean isLastStringEmpty(List<String> list) {
+        if  (list == null || list.isEmpty()) {
+            return true;
+        }
         String lastString = list.getLast();
         return lastString.isBlank() || lastString.equals("0");
     }
@@ -84,7 +90,7 @@ public class CalculatorController {
                             userInput.removeLast();
                             userInput.add(last + e.getActionCommand());
                         }
-                    } else if (e.getActionCommand().equals("DEL")){
+                    } else if ((e.getActionCommand().equals("DEL")) && !userInput.isEmpty() ){
                         System.out.println(e.getActionCommand());
                         userInput =  delLastOfList((userInput));
                         boolean isLastEmpty = isLastStringEmpty(userInput);
@@ -92,15 +98,21 @@ public class CalculatorController {
                             userInput.removeLast();
                         }
                     } else {
-                        userInput.add("0" + e.getActionCommand());
-                        userInput.add("0");
+                        if (!userInput.isEmpty()) {
+                            userInput.add("0" + e.getActionCommand());
+                            userInput.add("0");
+                        }
                     }
                     System.out.println("userInput: " + userInput);
                     List<String> result = removeFirst0s(userInput); //remove the temp 0s
                     System.out.println("result: " + result); //log result
                     String textResult = String.join(",", result); //make the list into a string
                     textResult = textResult.replace(",", " "); //make the "," into " " for looks
-                    myView.displayPane.setText(textResult); //update display
+                    if (textResult.equals("")) {
+                        myView.displayPane.setText("0"); //update to temp 0
+                    } else {
+                        myView.displayPane.setText(textResult); //update display
+                    }
             }
         }
     }
