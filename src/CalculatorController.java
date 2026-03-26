@@ -21,7 +21,7 @@ public class CalculatorController {
 
     }
     List<String> userInput = new ArrayList<>();
-    List<String> digit = new ArrayList<>(Arrays.asList("0", "1", "2", "3", "4", "5", "6", "7", "8", "9"));
+    List<String> digit = new ArrayList<>(Arrays.asList("0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "."));
     public static boolean checkLastOfList(List<String> userInput) {
         if (userInput == null) {
             return false;
@@ -32,7 +32,7 @@ public class CalculatorController {
         }
         String lastString = userInput.getLast();
         char lastChar = lastString.charAt(lastString.length() - 1);
-        return Character.isDigit(lastChar);
+        return (Character.isDigit(lastChar) || lastChar == '.');
     }
     public static List<String> delLastOfList(List<String> userInput) {
         if (userInput == null) {
