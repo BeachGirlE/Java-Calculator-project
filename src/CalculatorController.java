@@ -68,6 +68,11 @@ public class CalculatorController {
         for (int i = 0; i < result.size(); i++) {
             if (result.get(i).charAt(0) == '0') {
                 result.set(i, result.get(i).substring(1));
+            } else if (result.get(i).charAt(1) == '-') {
+                System.out.println(result.get(i));
+                if (result.get(i).charAt(2) == '0') {
+                    result.set(i, result.get(i).substring(2));
+                }
             }
         }
         return result;
@@ -98,17 +103,32 @@ public class CalculatorController {
                             userInput.removeLast();
                         }
                     } else {
-                        if (!userInput.isEmpty()) {
+                        if (!userInput.isEmpty() && !e.getActionCommand().equals("±")) {
                             userInput.add("0" + e.getActionCommand());
                             userInput.add("0");
                         }
                     }
-                    System.out.println("userInput: " + userInput);
+                    if (e.getActionCommand().equals("±")) {
+
+                        String lastString = userInput.getLast();
+                        System.out.println(lastString);
+                        boolean isNegative = false;
+                        if (!lastString.equals("0")) {
+                            isNegative = lastString.substring(0, 2).equals("0-");
+                        }
+                        if (isNegative) {
+                            lastString = "0" + lastString.substring(2, lastString.length());
+                        } else {
+                            lastString = "0-" + lastString.substring(1, lastString.length());
+                        }
+                        userInput.set(userInput.size() - 1, lastString);
+                    }
+                    System.out.println(userInput);
                     List<String> result = removeFirst0s(userInput); //remove the temp 0s
                     System.out.println("result: " + result); //log result
                     String textResult = String.join(",", result); //make the list into a string
                     textResult = textResult.replace(",", " "); //make the "," into " " for looks
-                    if (textResult.equals("")) {
+                    if (textResult.isEmpty()) {
                         myView.displayPane.setText("0"); //update to temp 0
                     } else {
                         myView.displayPane.setText(textResult); //update display
