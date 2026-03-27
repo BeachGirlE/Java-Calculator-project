@@ -1,8 +1,6 @@
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Arrays;
@@ -21,7 +19,7 @@ public class CalculatorController {
 
     }
     List<String> userInput = new ArrayList<>();
-    List<String> digit = new ArrayList<>(Arrays.asList("0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "."));
+    List<String> digit = new ArrayList<>(Arrays.asList("0", "1", "2", "3", "4", "5", "6", "7", "8", "9"));
     public static boolean checkLastOfList(List<String> userInput) {
         if (userInput == null) {
             return false;
@@ -89,7 +87,7 @@ public class CalculatorController {
                 userInput = new ArrayList<>();
                 myView.displayPane.setText("0");
             } else {
-                    if (digit.contains(e.getActionCommand())) {
+                    if (digit.contains(e.getActionCommand()) || e.getActionCommand().equals(".")) {
                         if (checkLastOfList(userInput)) {
                             String last = userInput.getLast();
                             userInput.removeLast();
@@ -99,11 +97,15 @@ public class CalculatorController {
                         System.out.println(e.getActionCommand());
                         userInput =  delLastOfList((userInput));
                         boolean isLastEmpty = isLastStringEmpty(userInput);
-                        if (isLastEmpty) {
+                        if (isLastEmpty || userInput.getLast().equals("0-")) {
                             userInput.removeLast();
                         }
                     } else {
                         if (!userInput.isEmpty() && !e.getActionCommand().equals("±")) {
+                            userInput.add("0" + e.getActionCommand());
+                            userInput.add("0");
+                        } else  if (userInput.isEmpty() && !e.getActionCommand().equals("±")) {
+                            userInput.add("00");
                             userInput.add("0" + e.getActionCommand());
                             userInput.add("0");
                         }
@@ -111,17 +113,19 @@ public class CalculatorController {
                     if (e.getActionCommand().equals("±")) {
 
                         String lastString = userInput.getLast();
-                        System.out.println(lastString);
-                        boolean isNegative = false;
-                        if (!lastString.equals("0")) {
-                            isNegative = lastString.substring(0, 2).equals("0-");
+                        System.out.println("last: " + lastString);
+                        if (!removeFirst0s(userInput).getLast().isEmpty()) {
+                            boolean isNegative = false;
+                            if (!lastString.equals("0")) {
+                                isNegative = removeFirst0s(userInput).getLast().substring(0, 1).equals("-");
+                            }
+                            if (isNegative) {
+                                lastString = "0" + lastString.substring(2, lastString.length());
+                            } else {
+                                lastString = "0-" + lastString.substring(1, lastString.length());
+                            }
+                            userInput.set(userInput.size() - 1, lastString);
                         }
-                        if (isNegative) {
-                            lastString = "0" + lastString.substring(2, lastString.length());
-                        } else {
-                            lastString = "0-" + lastString.substring(1, lastString.length());
-                        }
-                        userInput.set(userInput.size() - 1, lastString);
                     }
                     System.out.println(userInput);
                     List<String> result = removeFirst0s(userInput); //remove the temp 0s
