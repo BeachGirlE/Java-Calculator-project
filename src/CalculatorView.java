@@ -1,6 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
+//import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 /**
@@ -13,10 +13,11 @@ public class CalculatorView extends JFrame {
 
     private ActionListener btnLstnr;
     private JPanel panel, btnPanel;
-     JTextPane displayPane;
+    JTextPane displayPane;
     private JScrollPane scrollPane;
-    private String[] btnTextArray = {"DEL","AC","±","%","7","8","9","X",
-            "4","5","6","-","1","2","3","+",".","0","=", "/"};
+    public String equalSign = new String("=");
+    private String[] btnTextArray = {"DEL","AC","±","%","7","8","9","x",
+            "4","5","6","-","1","2","3","+",".","0",equalSign, "/"};
 
     /**
      * Boilerplate constructor to create view
@@ -64,7 +65,7 @@ public class CalculatorView extends JFrame {
         //Create a text pane to act as a display for the calculator
         displayPane = new JTextPane();
         displayPane.setText("0"); //temp 0 like a normal calculator
-        displayPane.setFont(new Font("Arial", Font.TRUETYPE_FONT, 40));
+        displayPane.setFont(new Font("Arial", Font.PLAIN, 40));
         displayPane.setEditable(false); //changed from true too false to prevent free typing
         displayPane.setOpaque(false);
         displayPane.setBackground(Color.BLACK);

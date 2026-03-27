@@ -133,6 +133,7 @@ public class CalculatorController {
                     } else {
                         myView.displayPane.setText(textResult); //update display
                     }
+                    myEngine.evaluateExpression(result);
             }
         }
     }
