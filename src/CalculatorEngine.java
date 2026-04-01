@@ -10,6 +10,7 @@ import java.util.List;
 public class CalculatorEngine {
 
     private double result = 0;
+    public JTextPane displayPanel = new JTextPane();
 
     public CalculatorEngine() {
 
@@ -110,8 +111,8 @@ public class CalculatorEngine {
                     System.out.println("Bad input for %");
                     return result;
                 }
+            } else if (str.charAt(0) == '=') {
 
-            } else {
                 try {
                     runningTotal = Double.parseDouble(str);
                 } catch (Exception e) {
@@ -119,14 +120,11 @@ public class CalculatorEngine {
                     return result;
                 }
             }
-            JButton equalSign = new JButton("=");
-            equalSign.addActionListener(e -> {
-                System.out.println("Action performed using lambda expression!");
-            });
+
         }
 
         List<String> happy = new ArrayList<>();
-        //happy.add(Double.toString(runningTotal));
+        happy.add(Double.toString(runningTotal));
         return happy;
     }
 }

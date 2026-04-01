@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.Arrays;
 
 public class CalculatorController {
-    private CalculatorView myView;
-    private CalculatorEngine myEngine;
-    private CustomListener myListener;
+    public CalculatorView myView;
+    public CalculatorEngine myEngine;
+    public CustomListener myListener;
 
     public CalculatorController() {
         myEngine = new CalculatorEngine();
@@ -88,6 +88,10 @@ public class CalculatorController {
             if (e.getActionCommand().equals("AC")) {
                 userInput = new ArrayList<>();
                 myView.displayPane.setText("0");
+            } else if ((e.getActionCommand().equals("Tip"))) {
+                System.out.println(e.getActionCommand());
+                TipCalc newWindow = new TipCalc();
+                newWindow.setVisible(true);
             } else {
                     if (digit.contains(e.getActionCommand())) {
                         if (checkLastOfList(userInput)) {

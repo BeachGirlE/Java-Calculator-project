@@ -13,11 +13,11 @@ public class CalculatorView extends JFrame {
 
     private ActionListener btnLstnr;
     private JPanel panel, btnPanel;
-    JTextPane displayPane;
+    public JTextPane displayPane;
     private JScrollPane scrollPane;
     public String equalSign = new String("=");
-    private String[] btnTextArray = {"DEL","AC","±","%","7","8","9","x",
-            "4","5","6","-","1","2","3","+",".","0",equalSign, "/"};
+    private String[] btnTextArray = {"DEL","AC","±","%","History","7","8","9","x","Tip",
+            "4","5","6","-","Converter","1","2","3","+",":)",".","0",equalSign, "/"};
 
     /**
      * Boilerplate constructor to create view
