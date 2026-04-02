@@ -198,6 +198,7 @@ public class CalculatorController {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+            System.out.println("action: " + userInput);
             if (e.getActionCommand().equals("AC")) {
                 userInput = new ArrayList<>();
                 myView.displayPane.setText("0");
@@ -260,8 +261,8 @@ public class CalculatorController {
                     if (equalSign.size() == 1) {
                         System.out.println("Input: " + userInput);
                         // Dad trying to make it possible to continue mathing after equal sign is pressed
-                        //userInput = new ArrayList<>();
-                        //userInput.add(equalSign.get(0));
+                        userInput = new ArrayList<>();
+                        userInput.add("0" + equalSign.get(0));
                         System.out.println("Input2: " + userInput + ", " + equalSign);
                         myView.displayPane.setText(equalSign.get(0));
                     }
