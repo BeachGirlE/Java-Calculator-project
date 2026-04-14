@@ -1,4 +1,3 @@
-import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -183,9 +182,6 @@ public class CalculatorController {
 
         }
 
-//        List<String> happy = new ArrayList<>();
-//        happy.add(Double.toString(runningTotal));
-        // return happy;
         return result;
     }
 
@@ -202,9 +198,9 @@ public class CalculatorController {
             if (e.getActionCommand().equals("AC")) {
                 userInput = new ArrayList<>();
                 myView.displayPane.setText("0");
-            } else if ((e.getActionCommand().equals("Tip"))) {
+            } else if ((e.getActionCommand().equals("History"))) {
                 System.out.println(e.getActionCommand());
-                TipCalc newWindow = new TipCalc();
+                History newWindow = new History();
                 newWindow.setVisible(true);
             } else {
                     if (digit.contains(e.getActionCommand()) || e.getActionCommand().equals(".")) {
@@ -259,11 +255,11 @@ public class CalculatorController {
                     }
                     List<String> equalSign = evaluateExpression(result);
                     if (equalSign.size() == 1) {
-                        System.out.println("Input: " + userInput);
+                        //System.out.println("Input: " + userInput);
                         // Dad trying to make it possible to continue mathing after equal sign is pressed
                         userInput = new ArrayList<>();
                         userInput.add("0" + equalSign.get(0));
-                        System.out.println("Input2: " + userInput + ", " + equalSign);
+                        //System.out.println("Input2: " + userInput + ", " + equalSign);
                         myView.displayPane.setText(equalSign.get(0));
                     }
             }

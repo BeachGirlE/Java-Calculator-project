@@ -16,8 +16,8 @@ public class CalculatorView extends JFrame {
     public JTextPane displayPane;
     private JScrollPane scrollPane;
     public String equalSign = new String("=");
-    private String[] btnTextArray = {"DEL","AC","±","%","History","7","8","9","x","Tip",
-            "4","5","6","-","Converter","1","2","3","+",":)",".","0",equalSign, "/"};
+    private String[] btnTextArray = {"DEL","AC","±","%","History","7","8","9","/","Tip",
+            "4","5","6","x","Converter","1","2","3","-",":)",".","0",equalSign, "+"};
 
     /**
      * Boilerplate constructor to create view
