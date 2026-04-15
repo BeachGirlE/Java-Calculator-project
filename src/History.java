@@ -17,8 +17,8 @@ public class History extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null); // Center the new window
 
-        JLabel label = new JLabel("History: ", SwingConstants.CENTER);
-        getContentPane().add(label, BorderLayout.CENTER);
+        JLabel label = new JLabel("History: ", SwingConstants.LEFT);
+        getContentPane().add(label, BorderLayout.NORTH);
 
 
     }
@@ -27,7 +27,6 @@ public class History extends JFrame {
         historyPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
 
-        /* === ROW 0: TEXT FIELD FOR CALCULATOR === */
         gbc.gridy = 0;
         gbc.gridx = 0;
         gbc.gridheight = 3;
@@ -36,14 +35,24 @@ public class History extends JFrame {
         gbc.fill = GridBagConstraints.BOTH;
 
         //Create a text pane to act as a display for the calculator
-//        historyScroll = new JScrollPane();
-//        historyScroll.setFont(new Font("Arial", Font.PLAIN, 40));
-//        historyScroll.setOpaque(false);
-//        historyScroll.setBackground(Color.BLACK);
-//        historyScroll.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+        historyScroll = new JScrollPane();
+        historyScroll.setFont(new Font("Arial", Font.PLAIN, 40));
+        historyScroll.setOpaque(false);
+        historyScroll.setBackground(Color.BLACK);
+        historyScroll.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
 
-
+        historyArea = new JTextArea();
+        historyArea.setEditable(false);
+        historyArea.setLineWrap(true);
         historyScroll = new JScrollPane(historyArea);
+        gbc.fill = GridBagConstraints.BOTH;
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        gbc.weightx = 1;
+        gbc.weighty = 4;
+        gbc.gridwidth = 0;
+        gbc.gridheight = 4;
+
         historyScroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 
         historyPanel.add(historyScroll, gbc);
@@ -60,6 +69,8 @@ public class History extends JFrame {
         gbc.weightx = 1.0;
         gbc.weighty = 1.05;
 
+
+        add(historyPanel);
     }
 
     public void createAndShowGUI(){
