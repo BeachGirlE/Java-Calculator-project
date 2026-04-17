@@ -9,7 +9,7 @@ import java.awt.event.ActionListener;
  * - Extend to incorporate different views for scientific, converter, & other
  * calculator features
  * */
-public class ConverterDisplay extends JPanel {
+public class ConverterDisplay extends JFrame {
 
     private ActionListener btnLstnr;
     private JPanel panel, btnPanel;
@@ -29,10 +29,10 @@ public class ConverterDisplay extends JPanel {
             createAndShowGUI();
         });
 
-//        setTitle("Calculator");
-//        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-//        setVisible(true);
-//        setSize(500, 520);
+        setTitle("Calculator");
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setVisible(true);
+        setSize(500, 520);
     }
 
 
@@ -55,6 +55,7 @@ public class ConverterDisplay extends JPanel {
         GridBagConstraints gbc = new GridBagConstraints();
 
         /* === ROW 0: TEXT FIELD FOR CALCULATOR === */
+        gbc.fill = GridBagConstraints.BOTH;
         gbc.gridy = 0;
         gbc.gridx = 0;
         gbc.gridheight = 3;
@@ -117,7 +118,7 @@ public class ConverterDisplay extends JPanel {
         // initialize frame and add the JPanel to the frame
         testFrame.add(display);
         testFrame.setVisible(true);
-        testFrame.setSize(300,300);
+        testFrame.setSize(400,300);
 
     }
 }

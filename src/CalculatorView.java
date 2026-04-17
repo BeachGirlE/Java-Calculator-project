@@ -98,7 +98,7 @@ public class CalculatorView extends JFrame {
         }
         panel.add(btnPanel, gbc);
 
-        add(panel);
+        add(panel, BorderLayout.CENTER);
     }
 
     public void createAndShowGUI(){
