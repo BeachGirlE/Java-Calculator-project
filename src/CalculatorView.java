@@ -12,7 +12,8 @@ import java.awt.event.ActionListener;
 public class CalculatorView extends JFrame {
 
     private ActionListener btnLstnr;
-    private JPanel panel, btnPanel;
+    public JPanel panel, btnPanel, mainPanel;
+    public ConverterDisplay converter;
     public JTextPane displayPane;
     private JScrollPane scrollPane;
     public String equalSign = new String("=");
@@ -50,6 +51,9 @@ public class CalculatorView extends JFrame {
     }
 
     private void addComponentsToPane(){
+
+        mainPanel = new JPanel(new CardLayout());
+        converter = new ConverterDisplay();
         // Create main panel to contain display & buttons
         panel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -61,6 +65,8 @@ public class CalculatorView extends JFrame {
         gbc.weightx = 1;
         gbc.weighty = 1;
         gbc.fill = GridBagConstraints.BOTH;
+
+
 
         //Create a text pane to act as a display for the calculator
         displayPane = new JTextPane();
@@ -97,8 +103,11 @@ public class CalculatorView extends JFrame {
             btnPanel.add(button);
         }
         panel.add(btnPanel, gbc);
+        mainPanel.add(panel, "Calculator");
+        //converter.setVisible(true);
+        mainPanel.add(converter, "Converter");
 
-        add(panel, BorderLayout.CENTER);
+        add(mainPanel, BorderLayout.CENTER);
     }
 
     public void createAndShowGUI(){

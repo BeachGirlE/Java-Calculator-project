@@ -18,7 +18,7 @@ public class History extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null); // Center the new window
 
-        JLabel label = new JLabel("Most recent equation: ", SwingConstants.LEFT);
+        JLabel label = new JLabel("History: ", SwingConstants.LEFT);
         getContentPane().add(label, BorderLayout.NORTH);
 
 

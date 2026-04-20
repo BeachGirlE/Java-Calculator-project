@@ -9,15 +9,15 @@ import java.awt.event.ActionListener;
  * - Extend to incorporate different views for scientific, converter, & other
  * calculator features
  * */
-public class ConverterDisplay extends JFrame {
+public class ConverterDisplay extends JPanel {
 
     private ActionListener btnLstnr;
-    private JPanel panel, btnPanel;
+    public JPanel convPanel, btnPanel, mainPanel;
     public JTextPane displayPane;
     private JScrollPane scrollPane;
     public String equalSign = new String("=");
-    private String[] TipbtnTextArray = {"DEL","AC","History","7","8","9","Length",
-            "4","5","6","Width","1","2","3","Tip",".","0",equalSign, "Simple"};
+    private String[] ConvBtnTextArray = {"DEL","AC","Simple","°C -> °F","°F -> °C","7","8","9",
+            "In -> Ft","Ft -> In", "4","5","6","Ft -> M","M -> Ft","1","2","3","M -> Mi","Mi -> M",".","0","History","Mi -> Ft", "Ft -> Mi"};
 
     /**
      * Boilerplate constructor to create view
@@ -29,8 +29,8 @@ public class ConverterDisplay extends JFrame {
             createAndShowGUI();
         });
 
-        setTitle("Calculator");
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+//        setTitle("Calculator");
+//        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setVisible(true);
         setSize(500, 520);
     }
@@ -50,8 +50,10 @@ public class ConverterDisplay extends JFrame {
     }
 
     private void addComponentsToPane(){
+
+        mainPanel = new JPanel(new CardLayout());
         // Create main panel to contain display & buttons
-        panel = new JPanel(new GridBagLayout());
+        convPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
 
         /* === ROW 0: TEXT FIELD FOR CALCULATOR === */
@@ -61,7 +63,6 @@ public class ConverterDisplay extends JFrame {
         gbc.gridheight = 3;
         gbc.weightx = 1;
         gbc.weighty = 1;
-        gbc.fill = GridBagConstraints.BOTH;
 
         //Create a text pane to act as a display for the calculator
         displayPane = new JTextPane();
@@ -72,15 +73,14 @@ public class ConverterDisplay extends JFrame {
         displayPane.setBackground(Color.BLACK);
         displayPane.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
 
-
         scrollPane = new JScrollPane(displayPane);
         scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 
-        panel.add(scrollPane, gbc);
+        convPanel.add(scrollPane, gbc);
 
         // Create an empty label for spacing purposes
         JLabel lblNewLabel = new JLabel();
-        panel.add(lblNewLabel, gbc);
+        convPanel.add(lblNewLabel, gbc);
 
         /* === ROW 2: Button Pad === */
         gbc.fill = GridBagConstraints.BOTH;
@@ -91,15 +91,17 @@ public class ConverterDisplay extends JFrame {
         gbc.weighty = 1.05;
 
         // Create button grid and add buttons
-        btnPanel = new JPanel(new GridLayout(5,5,0,0));
-        for (String text : TipbtnTextArray) {
+        btnPanel = new JPanel(new GridLayout(5,6,0,0));
+        for (String text : ConvBtnTextArray) {
             JButton button = new JButton(text);
             button.addActionListener(btnLstnr);
             btnPanel.add(button);
         }
-        panel.add(btnPanel, gbc);
+        convPanel.add(btnPanel, gbc);
+        //convPanel.setVisible(true);
+        //mainPanel.add(convPanel, "Converter");
 
-        add(panel);
+        add(convPanel, BorderLayout.CENTER);
     }
 
     public void createAndShowGUI(){
@@ -107,18 +109,17 @@ public class ConverterDisplay extends JFrame {
     }
 
     /* Main method to run and view boilerplate code */
-    public static void main(String[] args) {
-
-        // create JFrame to test how the Panel works
-        JFrame testFrame = new JFrame();
-
-        // creates an object from CUstom JPanel class
-        ConverterDisplay display = new ConverterDisplay();
-
-        // initialize frame and add the JPanel to the frame
-        testFrame.add(display);
-        testFrame.setVisible(true);
-        testFrame.setSize(400,300);
-
-    }
+//    public static void main(String[] args) {
+//
+//        // create JFrame to test how the Panel works
+//        JFrame testFrame = new JFrame();
+//
+//        // creates an object from CUstom JPanel class
+//        ConverterDisplay display = new ConverterDisplay();
+//
+//        // initialize frame and add the JPanel to the frame
+//        testFrame.add(display);
+//        testFrame.setSize(400,300);
+//
+//    }
 }
