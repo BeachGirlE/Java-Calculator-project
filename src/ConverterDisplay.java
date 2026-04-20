@@ -51,18 +51,18 @@ public class ConverterDisplay extends JPanel {
 
     private void addComponentsToPane(){
 
-        mainPanel = new JPanel(new CardLayout());
-        // Create main panel to contain display & buttons
+        mainPanel = new JPanel(new CardLayout()); // To help switch between panels/cards
+        // Create a panel to contain display & buttons
         convPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
 
         /* === ROW 0: TEXT FIELD FOR CALCULATOR === */
-        gbc.fill = GridBagConstraints.BOTH;
         gbc.gridy = 0;
         gbc.gridx = 0;
-        gbc.gridheight = 3;
+        gbc.gridheight = 5;
         gbc.weightx = 1;
         gbc.weighty = 1;
+        gbc.fill = GridBagConstraints.BOTH;
 
         //Create a text pane to act as a display for the calculator
         displayPane = new JTextPane();
@@ -84,11 +84,11 @@ public class ConverterDisplay extends JPanel {
 
         /* === ROW 2: Button Pad === */
         gbc.fill = GridBagConstraints.BOTH;
-        gbc.gridy = 3;
+        gbc.gridy = 10;
         gbc.gridx = 0;
         gbc.gridheight = 3;
-        gbc.weightx = 1.0;
-        gbc.weighty = 1.05;
+        gbc.weightx = 5;
+        gbc.weighty = 5.5;
 
         // Create button grid and add buttons
         btnPanel = new JPanel(new GridLayout(5,6,0,0));
@@ -109,17 +109,9 @@ public class ConverterDisplay extends JPanel {
     }
 
     /* Main method to run and view boilerplate code */
-//    public static void main(String[] args) {
-//
-//        // create JFrame to test how the Panel works
-//        JFrame testFrame = new JFrame();
-//
-//        // creates an object from CUstom JPanel class
-//        ConverterDisplay display = new ConverterDisplay();
-//
-//        // initialize frame and add the JPanel to the frame
-//        testFrame.add(display);
-//        testFrame.setSize(400,300);
-//
-//    }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            CalculatorView myCalculatorView = new CalculatorView();
+        });
+    }
 }

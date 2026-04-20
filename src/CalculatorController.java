@@ -21,13 +21,6 @@ public class CalculatorController {
         calcListener = new CustomListener();
         convertListener = new ConverterListener();
         converter = new ConverterDisplay();
-//        mainPanel = new JPanel(new CardLayout());
-//        cl = (CardLayout) (mainPanel.getLayout());
-//        mainPanel.add(myView.panel, "Calculator");
-//        mainPanel.add(converter, "Converter");
-//        mainPanel.setVisible(true);
-
-
 
         myView.setButtonListener(calcListener);
         myView.converter.setButtonListener(convertListener);
@@ -363,6 +356,8 @@ public class CalculatorController {
                     newWindow.setVisible(true);
                     return;
                 case "Tip":
+                    cl = (CardLayout) myView.mainPanel.getLayout();
+                    cl.show(myView.mainPanel, "Tip");
                     return;
                 case "Converter":
                     cl = (CardLayout) myView.mainPanel.getLayout();
@@ -399,7 +394,6 @@ public class CalculatorController {
             } else {
                 myView.displayPane.setText(textResult); //update display
             }
-            //return;
 
 //            if (e.getActionCommand().equals("AC")) {
 //                userInput = new ArrayList<>();

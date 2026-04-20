@@ -14,6 +14,7 @@ public class CalculatorView extends JFrame {
     private ActionListener btnLstnr;
     public JPanel panel, btnPanel, mainPanel;
     public ConverterDisplay converter;
+    public TipCalc tipCalc;
     public JTextPane displayPane;
     private JScrollPane scrollPane;
     public String equalSign = new String("=");
@@ -54,6 +55,7 @@ public class CalculatorView extends JFrame {
 
         mainPanel = new JPanel(new CardLayout());
         converter = new ConverterDisplay();
+        tipCalc = new TipCalc();
         // Create main panel to contain display & buttons
         panel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -106,6 +108,7 @@ public class CalculatorView extends JFrame {
         mainPanel.add(panel, "Calculator");
         //converter.setVisible(true);
         mainPanel.add(converter, "Converter");
+        mainPanel.add(tipCalc, "Tip");
 
         add(mainPanel, BorderLayout.CENTER);
     }

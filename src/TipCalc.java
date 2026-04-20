@@ -9,8 +9,9 @@ public class TipCalc extends JPanel {
     private JTextField billField;
     private JTextField tipPercentField;
     private JTextArea resultArea;
-
-    private JPanel btnPanel;
+    private JPanel btnPanel, mainPanel;
+    public CardLayout cl;
+    public CalculatorView myView = new CalculatorView();
 
     private enum InputMode {
         BILL,
@@ -20,20 +21,20 @@ public class TipCalc extends JPanel {
     private InputMode mode = InputMode.BILL;
 
     private String[] btnTextArray = {
-            "Bill", "Tip",
-            "DEL", "AC",
+            "Bill", "Tip", "DEL", "AC",
             "7", "8", "9", "History",
             "4", "5", "6", "Calculator",
-            "1", "2", "3",
+            "1", "2", "3", ":)",
             ".", "=", "0"
     };
 
-    public TipCalc(ActionListener listener) {
+    public TipCalc() {
         this.listener = listener;
         buildUI();
     }
 
     private void buildUI() {
+        mainPanel = new JPanel(new CardLayout());
 
         setLayout(new BorderLayout());
 
@@ -56,7 +57,9 @@ public class TipCalc extends JPanel {
         JLabel tipLabel = new JLabel("Tip %:");
 
         billField = new JTextField();
+        billField.setEditable(false);
         tipPercentField = new JTextField();
+        tipPercentField.setEditable(false);
 
         inputPanel.add(billLabel);
         inputPanel.add(billField);
@@ -83,8 +86,9 @@ public class TipCalc extends JPanel {
         buttonWrapper.setPreferredSize(new Dimension(400, 320));
 
         centerPanel.add(buttonWrapper, BorderLayout.CENTER);
+        mainPanel.add(centerPanel, "Tip");
 
-        add(centerPanel, BorderLayout.CENTER);
+        add(mainPanel, BorderLayout.CENTER);
     }
     private void handleButton(String cmd) {
 
@@ -125,12 +129,16 @@ public class TipCalc extends JPanel {
                 return;
 
             case "Calculator":
+                cl = (CardLayout) myView.mainPanel.getLayout();
+                cl.show(myView.mainPanel, "Calculator");
             case "History":
-                listener.actionPerformed(
-                        new java.awt.event.ActionEvent(this, 0, cmd)
-                );
+                newWindow.setVisible(true);
                 return;
-
+            case ":)":
+                int happiness = (int) (Math.random() * 501);
+                System.out.println(happiness);
+                billField.setText(String.valueOf(happiness));
+                return;
             default:
                 appendToActiveField(cmd);
         }
