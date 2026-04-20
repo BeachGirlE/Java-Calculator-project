@@ -1,16 +1,181 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
-public class TipCalc extends JFrame {
-    public TipCalc() {
-        setTitle("Secondary Window");
-        setSize(300, 200);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setLocationRelativeTo(null); // Center the new window
+public class TipCalc extends JPanel {
 
-        JLabel label = new JLabel("Tip Converter", SwingConstants.CENTER);
-        getContentPane().add(label, BorderLayout.CENTER);
+    private ActionListener listener;
 
+    private JTextField billField;
+    private JTextField tipPercentField;
+    private JTextArea resultArea;
 
+    private JPanel btnPanel;
+
+    private enum InputMode {
+        BILL,
+        TIP
+    }
+    History newWindow = new History();
+    private InputMode mode = InputMode.BILL;
+
+    private String[] btnTextArray = {
+            "Bill", "Tip",
+            "DEL", "AC",
+            "7", "8", "9", "History",
+            "4", "5", "6", "Calculator",
+            "1", "2", "3",
+            ".", "=", "0"
+    };
+
+    public TipCalc(ActionListener listener) {
+        this.listener = listener;
+        buildUI();
+    }
+
+    private void buildUI() {
+
+        setLayout(new BorderLayout());
+
+        resultArea = new JTextArea("Tip Calculator");
+        resultArea.setFont(new Font("Arial", Font.PLAIN, 42));
+        resultArea.setEditable(false);
+        resultArea.setLineWrap(true);
+        resultArea.setWrapStyleWord(true);
+
+        JScrollPane resultScroll = new JScrollPane(resultArea);
+        resultScroll.setPreferredSize(new Dimension(400, 160));
+
+        add(resultScroll, BorderLayout.NORTH);
+
+        JPanel centerPanel = new JPanel(new BorderLayout());
+
+        JPanel inputPanel = new JPanel(new GridLayout(2, 2, 5, 5));
+
+        JLabel billLabel = new JLabel("Bill Amount:");
+        JLabel tipLabel = new JLabel("Tip %:");
+
+        billField = new JTextField();
+        tipPercentField = new JTextField();
+
+        inputPanel.add(billLabel);
+        inputPanel.add(billField);
+        inputPanel.add(tipLabel);
+        inputPanel.add(tipPercentField);
+
+        inputPanel.setPreferredSize(new Dimension(400, 70));
+
+        centerPanel.add(inputPanel, BorderLayout.NORTH);
+
+        btnPanel = new JPanel(new GridLayout(5, 4, 5, 5));
+
+        for (String text : btnTextArray) {
+            JButton button = new JButton(text);
+            button.setActionCommand(text);
+
+            button.addActionListener(e -> handleButton(e.getActionCommand()));
+
+            btnPanel.add(button);
+        }
+
+        JPanel buttonWrapper = new JPanel(new BorderLayout());
+        buttonWrapper.add(btnPanel, BorderLayout.CENTER);
+        buttonWrapper.setPreferredSize(new Dimension(400, 320));
+
+        centerPanel.add(buttonWrapper, BorderLayout.CENTER);
+
+        add(centerPanel, BorderLayout.CENTER);
+    }
+    private void handleButton(String cmd) {
+
+        switch (cmd) {
+
+            case "Bill":
+                mode = InputMode.BILL;
+                resultArea.setText("Typing: BILL");
+                return;
+
+            case "Tip":
+                mode = InputMode.TIP;
+                resultArea.setText("Typing: TIP %");
+                return;
+
+            case "DEL":
+                if (mode == InputMode.BILL) {
+                    String text = billField.getText();
+                    if (text.length() > 0) {
+                        billField.setText(text.substring(0, text.length() - 1));
+                    }
+                } else {
+                    String text = tipPercentField.getText();
+                    if (text.length() > 0) {
+                        tipPercentField.setText(text.substring(0, text.length() - 1));
+                    }
+                }
+                return;
+
+            case "AC":
+                billField.setText("");
+                tipPercentField.setText("");
+                resultArea.setText("Cleared");
+                return;
+
+            case "=":
+                calculateTip();
+                return;
+
+            case "Calculator":
+            case "History":
+                listener.actionPerformed(
+                        new java.awt.event.ActionEvent(this, 0, cmd)
+                );
+                return;
+
+            default:
+                appendToActiveField(cmd);
+        }
+    }
+    private void appendToActiveField(String value) {
+
+        if (mode == InputMode.BILL) {
+            billField.setText(billField.getText() + value);
+        } else {
+            tipPercentField.setText(tipPercentField.getText() + value);
+        }
+    }
+
+    private void calculateTip() {
+
+        try {
+            double bill = Double.parseDouble(billField.getText());
+            double tip = Double.parseDouble(tipPercentField.getText());
+
+            double tipAmount = bill * (tip / 100.0);
+            double total = bill + tipAmount;
+
+            resultArea.setText(
+                    "Tip: " + tipAmount + "\nTotal: " + total
+            );
+
+            String resultString = (String.format("Tip | Bill: " + bill + " Tip%: " + tip + " => Tip: " + tipAmount + " Total: " + total));
+
+        } catch (Exception e) {
+            resultArea.setText("Invalid input");
+        }
+    }
+
+    // =========================
+    // GETTERS
+    // =========================
+    public String getBill() {
+        return billField.getText();
+    }
+
+    public String getTipPercent() {
+        return tipPercentField.getText();
+    }
+
+    public void setResult(String text) {
+        resultArea.setText(text);
     }
 }
