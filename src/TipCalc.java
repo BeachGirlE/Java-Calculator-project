@@ -5,19 +5,14 @@ import java.awt.event.ActionListener;
 public class TipCalc extends JPanel {
 
     private ActionListener listener;
-
-    private JTextField billField;
-    private JTextField tipPercentField;
-    private JTextArea resultArea;
-    private JPanel btnPanel, mainPanel;
+    public JTextField billField, tipPercentField;
+    public JTextArea resultArea;
+    public JPanel btnPanel, mainPanel;
     public CardLayout cl;
-    public CalculatorView myView = new CalculatorView();
+    public CalculatorView myView;
 
-    private enum InputMode {
-        BILL,
-        TIP
-    }
-    History newWindow = new History();
+    public enum InputMode {BILL, TIP}
+
     private InputMode mode = InputMode.BILL;
 
     private String[] btnTextArray = {
@@ -27,13 +22,23 @@ public class TipCalc extends JPanel {
             "1", "2", "3", ":)",
             ".", "=", "0"
     };
-
+    History newWindow = new History();
     public TipCalc() {
-        this.listener = listener;
-        buildUI();
+//        this.listener = listener;
+//        buildUI();
+        SwingUtilities.invokeLater(() -> {
+            createAndShowGUI();
+        });
+
+        setVisible(true);
+        setSize(500, 520);
     }
 
-    private void buildUI() {
+    public void setButtonListener(ActionListener lstnr){
+        listener = lstnr;
+    }
+
+    private void addComponentsToPane() {
         mainPanel = new JPanel(new CardLayout());
 
         setLayout(new BorderLayout());
@@ -86,8 +91,8 @@ public class TipCalc extends JPanel {
         buttonWrapper.setPreferredSize(new Dimension(400, 320));
 
         centerPanel.add(buttonWrapper, BorderLayout.CENTER);
-        mainPanel.add(centerPanel, "Tip");
 
+        mainPanel.add(centerPanel, "Tip");
         add(mainPanel, BorderLayout.CENTER);
     }
     private void handleButton(String cmd) {
@@ -131,6 +136,7 @@ public class TipCalc extends JPanel {
             case "Calculator":
                 cl = (CardLayout) myView.mainPanel.getLayout();
                 cl.show(myView.mainPanel, "Calculator");
+                return;
             case "History":
                 newWindow.setVisible(true);
                 return;
@@ -170,6 +176,17 @@ public class TipCalc extends JPanel {
         } catch (Exception e) {
             resultArea.setText("Invalid input");
         }
+    }
+
+    public void createAndShowGUI(){
+        addComponentsToPane();
+    }
+
+    /* Main method to run and view boilerplate code */
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            CalculatorView myCalculatorView = new CalculatorView();
+        });
     }
 
     // =========================

@@ -108,6 +108,7 @@ public class CalculatorView extends JFrame {
         mainPanel.add(panel, "Calculator");
         //converter.setVisible(true);
         mainPanel.add(converter, "Converter");
+        tipCalc.myView = this;
         mainPanel.add(tipCalc, "Tip");
 
         add(mainPanel, BorderLayout.CENTER);

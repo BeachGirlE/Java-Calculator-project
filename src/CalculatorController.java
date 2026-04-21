@@ -11,7 +11,9 @@ public class CalculatorController {
     public CalculatorEngine myEngine;
     public CustomListener calcListener;
     public ConverterListener convertListener;
+    //public TipListener tipListener;
     public ConverterDisplay converter;
+    public TipCalc tipCalc;
     public JPanel mainPanel;
     public CardLayout cl;
 
@@ -20,7 +22,6 @@ public class CalculatorController {
         myView = new CalculatorView();
         calcListener = new CustomListener();
         convertListener = new ConverterListener();
-        converter = new ConverterDisplay();
 
         myView.setButtonListener(calcListener);
         myView.converter.setButtonListener(convertListener);
@@ -194,6 +195,65 @@ public class CalculatorController {
 
         return result;
     }
+
+//    private class TipListener implements ActionListener {
+//
+//        @Override
+//        public void actionPerformed(ActionEvent e) {
+//
+//            switch (e.getActionCommand()) {
+//
+//                case "Bill":
+//                    mode = TipCalc.InputMode.BILL;
+//                    resultArea.setText("Typing: BILL");
+//                    return;
+//
+//                case "Tip":
+//                    mode = TipCalc.InputMode.TIP;
+//                    resultArea.setText("Typing: TIP %");
+//                    return;
+//
+//                case "DEL":
+//                    if (mode == TipCalc.InputMode.BILL) {
+//                        String text = billField.getText();
+//                        if (text.length() > 0) {
+//                            billField.setText(text.substring(0, text.length() - 1));
+//                        }
+//                    } else {
+//                        String text = tipPercentField.getText();
+//                        if (text.length() > 0) {
+//                            tipPercentField.setText(text.substring(0, text.length() - 1));
+//                        }
+//                    }
+//                    return;
+//
+//                case "AC":
+//                    billField.setText("");
+//                    tipPercentField.setText("");
+//                    resultArea.setText("Cleared");
+//                    return;
+//
+//                case "=":
+//                    calculateTip();
+//                    return;
+//
+//                case "Calculator":
+//                    cl = (CardLayout) myView.mainPanel.getLayout();
+//                    cl.show(myView.mainPanel, "Calculator");
+//                    return;
+//                case "History":
+//                    newWindow.setVisible(true);
+//                    return;
+//                case ":)":
+//                    int happiness = (int) (Math.random() * 501);
+//                    System.out.println(happiness);
+//                    billField.setText(String.valueOf(happiness));
+//                    return;
+//                default:
+//                    appendToActiveField(cmd);
+//            }
+//        }
+//    }
 
     private class ConverterListener implements ActionListener {
         List<String> convertInput = new ArrayList<>();

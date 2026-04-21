@@ -15,7 +15,6 @@ public class ConverterDisplay extends JPanel {
     public JPanel convPanel, btnPanel, mainPanel;
     public JTextPane displayPane;
     private JScrollPane scrollPane;
-    public String equalSign = new String("=");
     private String[] ConvBtnTextArray = {"DEL","AC","Simple","°C -> °F","°F -> °C","7","8","9",
             "In -> Ft","Ft -> In", "4","5","6","Ft -> M","M -> Ft","1","2","3","M -> Mi","Mi -> M",".","0","History","Mi -> Ft", "Ft -> Mi"};
 
