@@ -8,17 +8,11 @@ import java.util.Arrays;
 
 public class CalculatorController {
     public CalculatorView myView;
-    public CalculatorEngine myEngine;
     public CustomListener calcListener;
     public ConverterListener convertListener;
-    //public TipListener tipListener;
-    public ConverterDisplay converter;
-    public TipCalc tipCalc;
-    public JPanel mainPanel;
     public CardLayout cl;
 
     public CalculatorController() {
-        myEngine = new CalculatorEngine();
         myView = new CalculatorView();
         calcListener = new CustomListener();
         convertListener = new ConverterListener();
@@ -131,7 +125,7 @@ public class CalculatorController {
                     System.out.println("Bad input for +");
                     return result;
                 }
-            } else if (str.charAt(0) == '-') {
+            } else if (str.length() == 1 && str.charAt(0) == '-') {
                 try {
                     String str2 = result.get(i + 1);
                     i++;
@@ -199,9 +193,10 @@ public class CalculatorController {
 
     private class ConverterListener implements ActionListener {
         List<String> convertInput = new ArrayList<>();
+
         @Override
-        public void actionPerformed(ActionEvent e){
-            switch (e.getActionCommand()){
+        public void actionPerformed(ActionEvent e) {
+            switch (e.getActionCommand()) {
                 case "DEL":
                     if ((e.getActionCommand().equals("DEL")) && !convertInput.isEmpty()) {
                         System.out.println(e.getActionCommand());
@@ -219,7 +214,7 @@ public class CalculatorController {
                 case "History":
                     newWindow.setVisible(true);
                     return;
-                case"Simple":
+                case "Simple":
                     cl = (CardLayout) myView.mainPanel.getLayout();
                     cl.show(myView.mainPanel, "Calculator");
                     return;
@@ -315,6 +310,7 @@ public class CalculatorController {
             }
         }
     }
+
     private class CustomListener implements ActionListener {
         /**
          * Invoked when an action occurs.
@@ -359,6 +355,7 @@ public class CalculatorController {
                     return;
                 case "Tip":
                     cl = (CardLayout) myView.mainPanel.getLayout();
+                    myView.tipCalc.newWindow = newWindow;
                     cl.show(myView.mainPanel, "Tip");
                     return;
                 case "Converter":
@@ -369,6 +366,7 @@ public class CalculatorController {
                 case ":)":
                     int happiness = (int) (Math.random() * 501);
                     System.out.println(happiness);
+                    myView.displayPane.setText(String.valueOf(happiness));
                     return;
                 default:
                     if (digit.contains(e.getActionCommand()) || e.getActionCommand().equals(".")) {
@@ -397,81 +395,22 @@ public class CalculatorController {
                 myView.displayPane.setText(textResult); //update display
             }
 
-//            if (e.getActionCommand().equals("AC")) {
-//                userInput = new ArrayList<>();
-//                myView.displayPane.setText("0");
-//            } else { // Function to take are of other buttons clicked.
-//                // move to default of switch case
-//                if (digit.contains(e.getActionCommand()) || e.getActionCommand().equals(".")) {
-//                    if (checkLastOfList(userInput)) {
-//                        String last = userInput.getLast();
-//                        userInput.removeLast();
-//                        userInput.add(last + e.getActionCommand());
-//                    }
-//                } // skip down to... you'll find it ;)
-//                else if ((e.getActionCommand().equals("DEL")) && !userInput.isEmpty()) {
-//                    System.out.println(e.getActionCommand());
-//                    userInput = delLastOfList((userInput));
-//                    boolean isLastEmpty = isLastStringEmpty(userInput);
-//                    if (isLastEmpty || userInput.getLast().equals("0-")) {
-//                        userInput.removeLast();
-//                    }
-//                } else {
-//                    if (!userInput.isEmpty() && !e.getActionCommand().equals("±")) {
-//                        userInput.add("0" + e.getActionCommand());
-//                        userInput.add("0");
-//                    } else if (userInput.isEmpty() && !e.getActionCommand().equals("±")) {
-//                        userInput.add("00");
-//                        userInput.add("0" + e.getActionCommand());
-//                        userInput.add("0");
-//                    }
-//                }
-//                if (e.getActionCommand().equals("±")) {
-//
-//                    String lastString = userInput.getLast();
-//                    System.out.println("last: " + lastString);
-//                    if (!removeFirst0s(userInput).getLast().isEmpty()) {
-//                        boolean isNegative = false;
-//                        if (!lastString.equals("0")) {
-//                            isNegative = removeFirst0s(userInput).getLast().substring(0, 1).equals("-");
-//                        }
-//                        if (isNegative) {
-//                            lastString = "0" + lastString.substring(2, lastString.length());
-//                        } else {
-//                            lastString = "0-" + lastString.substring(1, lastString.length());
-//                        }
-//                        userInput.set(userInput.size() - 1, lastString);
-//                    }
-//                }
-//                // ...HERE!
-//                System.out.println("Input0: " + userInput);
-//                result = removeFirst0s(userInput); //remove the temp 0s
-//                System.out.println("result: " + result); //log result
-//                String textResult = String.join(",", result); //make the list into a string
-//                textResult = textResult.replace(",", " "); //make the "," into " " for looks
-//                if (textResult.isEmpty()) {
-//                    myView.displayPane.setText("0"); //update to temp 0
-//                } else {
-//                    myView.displayPane.setText(textResult); //update display
-//                } // now stop
-//
-//            }
-                switch (e.getActionCommand()) {
-                    case "=":
-                        List<String> happy = evaluateExpression(result);
-                if (happy.size() == 1) {
-                    // It is possible to continue mathing after equal sign is pressed
-                    userInput = new ArrayList<>();
-                    userInput.add("0" + happy.get(0));
-                    myView.displayPane.setText(happy.get(0));
-                    String resultString = result.toString();
-                    resultString = resultString.replaceAll("[\\[\\]\\,]", "");
-                    System.out.println("User Input String: " + resultString + runningTotal);
-                    newWindow.historyArea.setText(newWindow.historyArea.getText() + "\n" + resultString + runningTotal);
-                }
-                        break;
+            switch (e.getActionCommand()) {
+                case "=":
+                    List<String> happy = evaluateExpression(result);
+                    if (happy.size() == 1) {
+                        // It is possible to continue mathing after equal sign is pressed
+                        userInput = new ArrayList<>();
+                        userInput.add("0" + happy.get(0));
+                        myView.displayPane.setText(happy.get(0));
+                        String resultString = result.toString();
+                        resultString = resultString.replaceAll("[\\[\\]\\,]", "");
+                        System.out.println("User Input String: " + resultString + runningTotal);
+                        newWindow.historyArea.setText(newWindow.historyArea.getText() + "\n" + resultString + runningTotal);
+                    }
+                    break;
 
-                }
+            }
         }
 
     }

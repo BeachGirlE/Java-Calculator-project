@@ -10,6 +10,7 @@ public class TipCalc extends JPanel {
     public JPanel btnPanel, mainPanel;
     public CardLayout cl;
     public CalculatorView myView;
+    public History newWindow;
 
     public enum InputMode {BILL, TIP}
 
@@ -20,9 +21,10 @@ public class TipCalc extends JPanel {
             "7", "8", "9", "History",
             "4", "5", "6", "Calculator",
             "1", "2", "3", ":)",
-            ".", "=", "0"
+            ".", "0", "="
     };
-    History newWindow = new History();
+
+
     public TipCalc() {
 //        this.listener = listener;
 //        buildUI();
@@ -168,10 +170,10 @@ public class TipCalc extends JPanel {
             double total = bill + tipAmount;
 
             resultArea.setText(
-                    "Tip: " + tipAmount + "\nTotal: " + total
+                    "Tip: " + (String.format("%.2f", tipAmount)) + "\nTotal: " + (String.format("%.2f", total))
             );
 
-            String resultString = "Bill: " + bill + ", Tip%: " + tip + " => Tip: " + tipAmount + " Total: " + total;
+            String resultString = "Bill: " + (String.format("%.2f", bill)) + ", Tip%: " + (String.format("%.2f", tip)) + " => Tip: " + (String.format("%.2f", tipAmount)) + " Total: " + (String.format("%.2f", total));
             newWindow.historyArea.setText(newWindow.historyArea.getText() + "\n" + resultString);
 
         } catch (Exception e) {
