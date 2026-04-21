@@ -171,9 +171,11 @@ public class TipCalc extends JPanel {
                     "Tip: " + tipAmount + "\nTotal: " + total
             );
 
-            String resultString = (String.format("Tip | Bill: " + bill + " Tip%: " + tip + " => Tip: " + tipAmount + " Total: " + total));
+            String resultString = "Bill: " + bill + ", Tip%: " + tip + " => Tip: " + tipAmount + " Total: " + total;
+            newWindow.historyArea.setText(newWindow.historyArea.getText() + "\n" + resultString);
 
         } catch (Exception e) {
+            System.out.println(e);
             resultArea.setText("Invalid input");
         }
     }
